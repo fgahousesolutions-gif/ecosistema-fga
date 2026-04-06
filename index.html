@@ -1,0 +1,1265 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Ecosistema FGA</title>
+  <style>
+    :root {
+      --bg: #eef0f4;
+      --card: #f7f7f8;
+      --text: #18213c;
+      --muted: #6b7890;
+      --border: #273454;
+      --primary: #0f1b3d;
+      --primary-hover: #162754;
+      --accent: #ff6a13;
+      --accent-soft: rgba(255, 106, 19, 0.08);
+      --shadow: 0 8px 24px rgba(15, 27, 61, 0.08);
+      --radius-xl: 26px;
+      --radius-lg: 20px;
+      --radius-md: 18px;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.55;
+    }
+
+    a {
+      color: inherit;
+    }
+
+    .wrap {
+      max-width: 1180px;
+      margin: 0 auto;
+      padding: 14px;
+    }
+
+    .hero,
+    .card {
+      background: var(--card);
+      border-radius: var(--radius-xl);
+      box-shadow: var(--shadow);
+    }
+
+    .hero {
+      position: relative;
+      margin-bottom: 22px;
+      overflow: hidden;
+      background:
+        linear-gradient(180deg, rgba(255, 106, 19, 0.03), transparent 42%),
+        var(--card);
+    }
+
+    .hero-content,
+    .card {
+      padding: 20px;
+    }
+
+    .hero-layout {
+      display: grid;
+      gap: 20px;
+      align-items: center;
+    }
+
+    .hero-brandmark {
+      display: none;
+    }
+
+    .hero-brandmark img {
+      width: 100%;
+      max-width: 320px;
+      height: auto;
+      opacity: 0.08;
+      display: block;
+      margin-left: auto;
+    }
+
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 36px;
+      padding: 8px 14px;
+      border-radius: 999px;
+      border: 1px solid rgba(255, 106, 19, 0.22);
+      background: rgba(15, 27, 61, 0.03);
+      color: var(--primary);
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+    }
+
+    h1 {
+      margin: 18px 0 10px;
+      font-size: clamp(34px, 9vw, 58px);
+      line-height: 1.04;
+      letter-spacing: -0.04em;
+    }
+
+    h2 {
+      margin: 0 0 12px;
+      font-size: clamp(26px, 5vw, 38px);
+      line-height: 1.1;
+      letter-spacing: -0.03em;
+    }
+
+    h3 {
+      margin: 0 0 8px;
+      font-size: 21px;
+      line-height: 1.15;
+    }
+
+    p {
+      margin: 0;
+    }
+
+    .subtitle {
+      font-size: 18px;
+      color: var(--muted);
+    }
+
+    .hero-text {
+      max-width: 760px;
+      margin-top: 18px;
+      font-size: 16px;
+    }
+
+    .hero-note,
+    .section-note {
+      margin-top: 16px;
+      padding-left: 14px;
+      border-left: 3px solid rgba(255, 106, 19, 0.32);
+      color: var(--muted);
+      font-size: 14px;
+    }
+
+    .button-grid {
+      display: grid;
+      gap: 14px;
+      margin-top: 24px;
+    }
+
+    .lang-switch {
+      display: inline-grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 10px;
+      margin-top: 22px;
+      max-width: 260px;
+    }
+
+    .lang-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 46px;
+      padding: 10px 14px;
+      border-radius: 18px;
+      border: 1px solid rgba(255, 106, 19, 0.24);
+      background: rgba(255, 255, 255, 0.78);
+      color: var(--primary);
+      font-size: 14px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: 0.2s ease;
+    }
+
+    .lang-btn.active,
+    .lang-btn:hover {
+      background: rgba(255, 106, 19, 0.08);
+    }
+
+    .action-btn,
+    .doc-btn,
+    .submit-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      min-height: 58px;
+      padding: 14px 18px;
+      border-radius: 22px;
+      border: 2px solid var(--border);
+      font-size: 16px;
+      font-weight: 600;
+      text-decoration: none;
+      cursor: pointer;
+      transition: 0.2s ease;
+    }
+
+    .action-btn,
+    .submit-btn {
+      background: rgba(255, 106, 19, 0.06);
+      border-color: rgba(255, 106, 19, 0.28);
+      color: var(--primary);
+    }
+
+    .action-btn:hover,
+    .submit-btn:hover {
+      background: rgba(255, 106, 19, 0.12);
+    }
+
+    .doc-btn {
+      background: transparent;
+      border-color: rgba(255, 106, 19, 0.24);
+      color: var(--primary);
+    }
+
+    .doc-btn:hover {
+      background: rgba(255, 106, 19, 0.06);
+    }
+
+    .section {
+      margin-bottom: 22px;
+    }
+
+    .section-head {
+      max-width: 760px;
+      margin-bottom: 20px;
+    }
+
+    .section-intro {
+      color: var(--muted);
+      font-size: 16px;
+    }
+
+    .lead-grid {
+      display: grid;
+      gap: 18px;
+    }
+
+    .lead-copy {
+      display: grid;
+      gap: 14px;
+      align-content: start;
+    }
+
+    .lead-panel {
+      padding: 20px;
+      border-radius: var(--radius-lg);
+      background: rgba(255, 255, 255, 0.52);
+      border: 1px solid rgba(255, 106, 19, 0.12);
+    }
+
+    .lead-list {
+      margin: 0;
+      padding-left: 20px;
+      color: var(--muted);
+    }
+
+    .lead-list li + li {
+      margin-top: 8px;
+    }
+
+    form {
+      display: grid;
+      gap: 16px;
+    }
+
+    .form-grid {
+      display: grid;
+      gap: 14px;
+    }
+
+    .field {
+      display: grid;
+      gap: 8px;
+      min-width: 0;
+    }
+
+    .field-full {
+      grid-column: 1 / -1;
+    }
+
+    fieldset {
+      margin: 0;
+      padding: 0;
+      border: 0;
+      min-width: 0;
+    }
+
+    legend {
+      padding: 0;
+    }
+
+    .field label,
+    .group-label {
+      font-size: 14px;
+      font-weight: 700;
+      color: var(--text);
+    }
+
+    input,
+    select,
+    textarea {
+      width: 100%;
+      min-height: 54px;
+      padding: 14px 16px;
+      border-radius: var(--radius-md);
+      border: 1px solid rgba(39, 52, 84, 0.18);
+      background: #fff;
+      color: var(--text);
+      font: inherit;
+    }
+
+    input:focus,
+    select:focus,
+    textarea:focus {
+      outline: 2px solid rgba(15, 27, 61, 0.14);
+      outline-offset: 2px;
+    }
+
+    .choice-grid {
+      display: grid;
+      gap: 10px;
+    }
+
+    .choice-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      padding: 14px 16px;
+      border-radius: var(--radius-md);
+      border: 1px solid rgba(39, 52, 84, 0.12);
+      background: rgba(255, 255, 255, 0.72);
+    }
+
+    .choice-item input {
+      width: 18px;
+      min-height: 18px;
+      margin: 2px 0 0;
+      padding: 0;
+      border-radius: 4px;
+    }
+
+    .consent-group {
+      display: grid;
+      gap: 10px;
+    }
+
+    .privacy-note,
+    .form-note,
+    .submit-feedback {
+      font-size: 14px;
+      color: var(--muted);
+    }
+
+    .consent-note {
+      font-size: 14px;
+      color: var(--muted);
+    }
+
+    .submit-feedback {
+      display: none;
+      padding: 14px 16px;
+      border-radius: var(--radius-md);
+      background: rgba(15, 27, 61, 0.06);
+      color: var(--text);
+    }
+
+    .submit-feedback.visible {
+      display: block;
+    }
+
+    .submit-feedback.is-success {
+      background: rgba(23, 132, 83, 0.12);
+      color: #155c3a;
+    }
+
+    .submit-feedback.is-error {
+      background: rgba(179, 61, 36, 0.12);
+      color: #7c2f1d;
+    }
+
+    .properties-grid {
+      display: grid;
+      gap: 16px;
+    }
+
+    .property-card {
+      display: grid;
+      gap: 18px;
+    }
+
+    .property-media {
+      display: grid;
+      place-items: center;
+      min-height: 180px;
+      border-radius: var(--radius-lg);
+      overflow: hidden;
+      border: 1px solid rgba(39, 52, 84, 0.1);
+      background: rgba(255, 255, 255, 0.78);
+      color: var(--muted);
+      text-align: center;
+      padding: 0;
+      font-size: 14px;
+      font-weight: 600;
+    }
+
+    .property-media img {
+      width: 100%;
+      height: 100%;
+      min-height: 180px;
+      object-fit: cover;
+      display: block;
+    }
+
+    .property-media.placeholder {
+      border: 1px dashed rgba(39, 52, 84, 0.24);
+      padding: 18px;
+    }
+
+    .property-body {
+      display: grid;
+      gap: 14px;
+    }
+
+    .property-location {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      color: var(--muted);
+      font-size: 14px;
+      font-weight: 600;
+    }
+
+    .tag-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .tag {
+      display: inline-flex;
+      align-items: center;
+      min-height: 34px;
+      padding: 8px 12px;
+      border-radius: 999px;
+      background: var(--accent-soft);
+      color: var(--primary);
+      font-size: 13px;
+      font-weight: 600;
+    }
+
+    .ota-grid {
+      display: grid;
+      gap: 12px;
+    }
+
+    .status-btn {
+      opacity: 0.72;
+      cursor: default;
+      pointer-events: none;
+    }
+
+    .status-text {
+      display: inline-flex;
+      align-items: center;
+      min-height: 42px;
+      padding: 8px 2px;
+      color: var(--muted);
+      font-size: 14px;
+      font-weight: 600;
+    }
+
+    .final-card {
+      display: grid;
+      gap: 22px;
+      background: var(--card);
+    }
+
+    .final-grid {
+      display: grid;
+      gap: 16px;
+    }
+
+    .final-panel {
+      display: grid;
+      gap: 12px;
+      padding: 18px;
+      border-radius: var(--radius-lg);
+      background: rgba(255, 255, 255, 0.48);
+      border: 1px solid rgba(39, 52, 84, 0.08);
+    }
+
+    .final-panel p {
+      color: var(--muted);
+    }
+
+    @media (min-width: 700px) {
+      .wrap {
+        padding: 22px;
+      }
+
+      .hero-layout {
+        grid-template-columns: minmax(0, 1fr) minmax(240px, 0.42fr);
+      }
+
+      .hero-brandmark {
+        display: block;
+      }
+
+      .button-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+
+      .form-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+
+      .choice-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+
+      .properties-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+
+      .ota-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+
+      .final-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+    }
+
+    @media (min-width: 980px) {
+      .hero-content,
+      .card {
+        padding: 28px;
+      }
+
+      .lead-grid {
+        grid-template-columns: minmax(0, 0.92fr) minmax(0, 1.08fr);
+        gap: 22px;
+      }
+
+      .properties-grid {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <section class="hero section">
+      <div class="hero-content hero-layout">
+        <div>
+          <div class="eyebrow">FGA House Solutions</div>
+          <div class="lang-switch" aria-label="Selettore lingua">
+            <button class="lang-btn active" type="button" data-lang="it" aria-pressed="true">Italiano</button>
+            <button class="lang-btn" type="button" data-lang="en" aria-pressed="false">English</button>
+          </div>
+          <h1 id="hero-title">Scopri l’Ecosistema FGA</h1>
+          <p class="subtitle" id="hero-subtitle">Strutture diverse, atmosfere diverse, un unico stile di accoglienza.</p>
+          <p class="hero-text" id="hero-text">
+            Che tu stia cercando un soggiorno in centro città, una soluzione vista mare, un rifugio in collina, una base per la montagna o una villa per occasioni speciali, l’Ecosistema FGA riunisce strutture diverse tra loro, accomunate dalla stessa cura per il comfort, la qualità dell’esperienza e il piacere di sentirsi accolti.
+          </p>
+          <p class="hero-note" id="hero-note">
+            L’ecosistema è in evoluzione continua: nuove strutture possono aggiungersi nel tempo, mantenendo lo stesso approccio all’ospitalità firmato FGA.
+          </p>
+          <div class="button-grid">
+            <a class="action-btn" href="#structures" id="hero-cta-primary">Esplora le strutture</a>
+            <a class="doc-btn" href="#lead-form" id="hero-cta-secondary">Ricevi future offerte</a>
+          </div>
+        </div>
+        <div class="hero-brandmark" aria-hidden="true">
+          <img src="assets/fga-house-solutions-logo.png" alt="">
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="structures">
+      <div class="section-head">
+        <div class="eyebrow" id="structures-eyebrow">Le strutture</div>
+        <h2 id="structures-title">Le strutture dell’Ecosistema FGA</h2>
+        <p class="section-intro" id="structures-intro">
+          Ogni struttura interpreta il soggiorno in modo diverso. Esplora le soluzioni oggi disponibili e scopri quella più adatta al tuo prossimo viaggio.
+        </p>
+        <p class="section-note" id="structures-note">
+          La selezione viene aggiornata nel tempo: questa pagina nasce per raccogliere in un unico spazio le strutture attive e quelle che entreranno progressivamente nell’Ecosistema FGA.
+        </p>
+      </div>
+
+      <div class="properties-grid">
+        <article class="card property-card">
+          <!-- Per sostituire la cover: aggiorna src e alt con il file definitivo della struttura. -->
+          <div class="property-media">
+            <img src="Modena-cover.jpg" alt="Modena Centro, Modena">
+          </div>
+          <div class="property-body">
+            <div class="property-location">Modena</div>
+            <div>
+              <h3>Modena Centro</h3>
+              <p id="desc-modena">Soggiorno nel cuore del centro storico, ideale per vivere Modena a piedi tra piazze, ristoranti, cultura e una posizione davvero strategica.</p>
+            </div>
+            <div class="tag-row">
+              <span class="tag" id="tag-modena-1">Centro storico</span>
+              <span class="tag" id="tag-modena-2">City break</span>
+              <span class="tag" id="tag-modena-3">Self check-in</span>
+            </div>
+            <div class="ota-grid">
+              <a class="action-btn" href="https://airbnb.it/h/corsoadrianomodena" target="_blank" rel="noopener noreferrer">Airbnb</a>
+              <a class="doc-btn" href="https://www.booking.com/Share-kmE9F5" target="_blank" rel="noopener noreferrer">Booking</a>
+            </div>
+          </div>
+        </article>
+
+        <article class="card property-card">
+          <!-- Per sostituire la cover: aggiorna src e alt con il file definitivo della struttura. -->
+          <div class="property-media">
+            <img src="Bologna-cover.jpg" alt="Bologna Centro, Bologna">
+          </div>
+          <div class="property-body">
+            <div class="property-location">Bologna</div>
+            <div>
+              <h3>Bologna Centro</h3>
+              <p id="desc-bologna">Una base accogliente per vivere Bologna con ritmo autentico, tra portici, indirizzi locali e la comodità di muoversi facilmente in città.</p>
+            </div>
+            <div class="tag-row">
+              <span class="tag" id="tag-bologna-1">Centro città</span>
+              <span class="tag" id="tag-bologna-2">Weekend</span>
+              <span class="tag" id="tag-bologna-3">Cultura</span>
+            </div>
+            <div class="ota-grid">
+              <a class="action-btn" href="https://airbnb.it/h/fondazza39" target="_blank" rel="noopener noreferrer">Airbnb</a>
+              <span class="status-text" id="status-bologna-booking">Booking a breve</span>
+            </div>
+          </div>
+        </article>
+
+        <article class="card property-card">
+          <!-- Per sostituire la cover: aggiorna src e alt con il file definitivo della struttura. -->
+          <div class="property-media">
+            <img src="sanremo.cover.jpg" alt="Mina House Sanremo, Sanremo">
+          </div>
+          <div class="property-body">
+            <div class="property-location">Sanremo</div>
+            <div>
+              <h3>Mina House Sanremo</h3>
+              <p id="desc-sanremo">Un soggiorno pensato per godersi Sanremo tra mare, passeggiate, vita cittadina e un’atmosfera rilassata da Riviera ligure.</p>
+            </div>
+            <div class="tag-row">
+              <span class="tag" id="tag-sanremo-1">Mare</span>
+              <span class="tag" id="tag-sanremo-2">Relax</span>
+              <span class="tag" id="tag-sanremo-3">Riviera</span>
+            </div>
+            <div class="ota-grid">
+              <a class="action-btn" href="https://airbnb.it/h/mina-house" target="_blank" rel="noopener noreferrer">Airbnb</a>
+              <a class="doc-btn" href="https://www.booking.com/Share-Tl48mM" target="_blank" rel="noopener noreferrer">Booking</a>
+            </div>
+          </div>
+        </article>
+
+        <article class="card property-card">
+          <!-- Per sostituire la cover: aggiorna src e alt con il file definitivo della struttura. -->
+          <div class="property-media">
+            <img src="Pavullo-cover.jpg" alt="Molino Galeotto, Pavullo nel Frignano">
+          </div>
+          <div class="property-body">
+            <div class="property-location">Pavullo nel Frignano</div>
+            <div>
+              <h3>Molino Galeotto</h3>
+              <p id="desc-pavullo">Un rifugio nel verde per rallentare il ritmo, respirare natura e vivere un soggiorno fatto di quiete, paesaggio e autenticità.</p>
+            </div>
+            <div class="tag-row">
+              <span class="tag" id="tag-pavullo-1">Collina</span>
+              <span class="tag" id="tag-pavullo-2">Natura</span>
+              <span class="tag" id="tag-pavullo-3">Relax</span>
+            </div>
+            <div class="ota-grid">
+              <a class="action-btn" href="https://airbnb.it/h/molinogaleotto" target="_blank" rel="noopener noreferrer">Airbnb</a>
+              <a class="doc-btn" href="https://www.booking.com/Share-BoxT3ue" target="_blank" rel="noopener noreferrer">Booking</a>
+            </div>
+          </div>
+        </article>
+
+        <article class="card property-card">
+          <!-- Per sostituire la cover: aggiorna src e alt con il file definitivo della struttura. -->
+          <div class="property-media">
+            <img src="Casinalbo-cover.jpg" alt="Casinalbo, Casinalbo">
+          </div>
+          <div class="property-body">
+            <div class="property-location">Casinalbo</div>
+            <div>
+              <h3>Casinalbo</h3>
+              <p id="desc-casinalbo">Una soluzione dal taglio pratico e ordinato, pensata per chi cerca comodità, accessibilità e un punto d’appoggio affidabile tra lavoro e spostamenti.</p>
+            </div>
+            <div class="tag-row">
+              <span class="tag" id="tag-casinalbo-1">Smart stay</span>
+              <span class="tag" id="tag-casinalbo-2">Comodità</span>
+              <span class="tag" id="tag-casinalbo-3">Business</span>
+              <span class="tag" id="tag-casinalbo-4">Prossimamente</span>
+            </div>
+            <div class="ota-grid">
+              <span class="status-text" id="status-casinalbo-airbnb">Airbnb prossimamente</span>
+              <span class="status-text" id="status-casinalbo-booking">Booking prossimamente</span>
+            </div>
+          </div>
+        </article>
+
+        <article class="card property-card">
+          <!-- Per sostituire la cover: aggiorna src e alt con il file definitivo della struttura. -->
+          <div class="property-media">
+            <img src="Fossa-cover.jpg" alt="Gran Sasso Mountain Retreat, Fossa">
+          </div>
+          <div class="property-body">
+            <div class="property-location">Fossa (AQ)</div>
+            <div>
+              <h3>Gran Sasso Mountain Retreat</h3>
+              <p id="desc-fossa">Una base accogliente per esplorare il Gran Sasso e il suo territorio, tra borghi, cammini, paesaggi aperti e un contatto più autentico con la montagna.</p>
+            </div>
+            <div class="tag-row">
+              <span class="tag" id="tag-fossa-1">Montagna</span>
+              <span class="tag" id="tag-fossa-2">Escursioni</span>
+              <span class="tag" id="tag-fossa-3">Borghi</span>
+            </div>
+            <div class="ota-grid">
+              <a class="action-btn" href="https://airbnb.it/h/gran-sasso" target="_blank" rel="noopener noreferrer">Airbnb</a>
+              <a class="doc-btn" href="https://www.booking.com/Share-qJk31q" target="_blank" rel="noopener noreferrer">Booking</a>
+            </div>
+          </div>
+        </article>
+
+        <article class="card property-card">
+          <!-- Per sostituire la cover: aggiorna src e alt con il file definitivo della struttura. -->
+          <div class="property-media">
+            <img src="Villa mafalda-cover.jpg" alt="Villa Mafalda, Savignano sul Panaro">
+          </div>
+          <div class="property-body">
+            <div class="property-location">Savignano sul Panaro</div>
+            <div>
+              <h3>Villa Mafalda</h3>
+              <p id="desc-villa">Una villa pensata per soggiorni di livello superiore, momenti speciali e tempo condiviso con il giusto equilibrio tra privacy, comfort e atmosfera.</p>
+            </div>
+            <div class="tag-row">
+              <span class="tag" id="tag-villa-1">Villa</span>
+              <span class="tag" id="tag-villa-2">Gruppi</span>
+              <span class="tag" id="tag-villa-3">Relax</span>
+            </div>
+            <div class="ota-grid">
+              <a class="action-btn" href="https://airbnb.it/h/villamafaldaluxory" target="_blank" rel="noopener noreferrer">Airbnb</a>
+              <span class="status-text" id="status-villa-booking">Booking a breve</span>
+            </div>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <section class="card section" id="lead-form">
+      <div class="lead-grid">
+        <div class="lead-copy">
+          <div class="section-head">
+            <div class="eyebrow" id="lead-eyebrow">Contatto facoltativo</div>
+            <h2 id="lead-title">Ricevi proposte e offerte per i tuoi prossimi soggiorni</h2>
+            <p class="section-intro" id="lead-intro">
+              Se ti fa piacere, puoi lasciarci i tuoi contatti per ricevere in futuro aggiornamenti, proposte e offerte dedicate legate alle strutture dell’Ecosistema FGA.
+            </p>
+          </div>
+
+          <div class="lead-panel">
+            <ul class="lead-list">
+              <li id="lead-bullet-1">La navigazione della pagina resta libera anche senza compilare il form.</li>
+              <li id="lead-bullet-2">Le preferenze di soggiorno ci aiutano a proporti soluzioni più in linea con ciò che cerchi.</li>
+              <li id="lead-bullet-3">I consensi restano separati, chiari e sempre facoltativi.</li>
+            </ul>
+          </div>
+        </div>
+
+        <div>
+          <!-- Integrazione Google Apps Script:
+               l'endpoint reale si configura nello script in PAGE_CONFIG.appsScriptUrl. -->
+          <form id="ecosystem-interest-form" action="" method="post" novalidate>
+            <div class="form-grid">
+              <div class="field">
+                <label for="lead-name" id="label-name">Nome</label>
+                <input id="lead-name" name="name" type="text" autocomplete="name" required>
+              </div>
+
+              <div class="field">
+                <label for="lead-email" id="label-email">Email</label>
+                <input id="lead-email" name="email" type="email" autocomplete="email" required>
+              </div>
+
+              <div class="field">
+                <label for="lead-whatsapp" id="label-whatsapp">Numero WhatsApp (facoltativo)</label>
+                <input id="lead-whatsapp" name="whatsapp" type="tel" autocomplete="tel">
+              </div>
+
+              <fieldset class="field field-full">
+                <legend class="group-label" id="label-preferences">Preferenze di soggiorno</legend>
+                <div class="choice-grid" id="stay-preferences">
+                  <label class="choice-item" for="pref-centro-citta">
+                    <input id="pref-centro-citta" name="preference[]" type="checkbox" value="centro-citta">
+                    <span id="pref-label-centro-citta">Centro città</span>
+                  </label>
+                  <label class="choice-item" for="pref-mare">
+                    <input id="pref-mare" name="preference[]" type="checkbox" value="mare">
+                    <span id="pref-label-mare">Mare</span>
+                  </label>
+                  <label class="choice-item" for="pref-collina">
+                    <input id="pref-collina" name="preference[]" type="checkbox" value="collina">
+                    <span id="pref-label-collina">Collina</span>
+                  </label>
+                  <label class="choice-item" for="pref-montagna">
+                    <input id="pref-montagna" name="preference[]" type="checkbox" value="montagna">
+                    <span id="pref-label-montagna">Montagna</span>
+                  </label>
+                  <label class="choice-item" for="pref-ville">
+                    <input id="pref-ville" name="preference[]" type="checkbox" value="ville-soggiorni-speciali">
+                    <span id="pref-label-ville">Ville e soggiorni speciali</span>
+                  </label>
+                </div>
+              </fieldset>
+            </div>
+
+            <fieldset class="field">
+              <legend class="group-label" id="consent-label">Consensi marketing</legend>
+              <p class="consent-note" id="consent-note">
+                Per inviare il form è necessario autorizzare almeno un canale di contatto.
+              </p>
+              <div class="consent-group">
+                <label class="choice-item" for="consent-email">
+                  <input id="consent-email" name="consent_email" type="checkbox" value="yes">
+                  <span id="consent-email-text">Acconsento a ricevere comunicazioni promozionali e proposte future via email relative alle strutture FGA.</span>
+                </label>
+
+                <label class="choice-item" for="consent-whatsapp">
+                  <input id="consent-whatsapp" name="consent_whatsapp" type="checkbox" value="yes">
+                  <span id="consent-whatsapp-text">Acconsento a ricevere comunicazioni promozionali e proposte future via WhatsApp relative alle strutture FGA.</span>
+                </label>
+              </div>
+            </fieldset>
+
+            <p class="privacy-note">
+              I tuoi dati saranno utilizzati solo se ci autorizzerai a contattarti per future proposte e offerte relative alle strutture FGA. Potrai revocare il consenso in qualsiasi momento.
+              <a href="#" id="privacy-link" rel="noopener noreferrer">[Link informativa privacy]</a>
+              <span id="privacy-fallback" class="hidden">[Inserire link informativa privacy prima della pubblicazione]</span>
+            </p>
+
+            <p class="form-note" id="form-note">
+              I dati inviati tramite questo form verranno raccolti nel sistema contatti FGA in modo semplice e riservato.
+            </p>
+
+            <button class="submit-btn" type="submit" id="submit-label">Invia</button>
+            <div class="submit-feedback" id="submit-feedback" role="status" aria-live="polite"></div>
+          </form>
+        </div>
+      </div>
+    </section>
+
+    <section class="card section final-card">
+      <div class="eyebrow" id="final-eyebrow">Ecosistema FGA</div>
+      <h2 id="final-title">Un ecosistema, tanti modi di viaggiare</h2>
+      <div class="final-grid">
+        <div class="final-panel">
+          <h3 id="final-travel-title">Per chi viaggia</h3>
+          <p id="final-travel-text">
+            L’Ecosistema FGA nasce per proporre soggiorni diversi tra loro, ma sempre guidati dalla stessa attenzione all’esperienza dell’ospite. Salva questa pagina e torna a scoprirci quando vorrai scegliere la tua prossima destinazione.
+          </p>
+          <a class="action-btn" href="#structures" id="final-travel-cta">Torna alle strutture</a>
+        </div>
+        <div class="final-panel">
+          <h3 id="final-owner-title">Per proprietari e gestori</h3>
+          <p id="final-owner-text">
+            Se vuoi valorizzare un appartamento, una casa vacanza o una villa con un approccio attento alla qualità dell’esperienza e alla cura della presentazione, possiamo fare una prima valutazione insieme in modo semplice e diretto.
+          </p>
+          <a class="doc-btn" href="https://wa.me/393290624796" target="_blank" rel="noopener noreferrer" id="final-owner-cta">Scrivici</a>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <script>
+    /*
+      Integrazione frontend del form lead con Google Apps Script.
+      Inserisci l'URL della Web App in PAGE_CONFIG.appsScriptUrl e mantieni qui
+      la logica di validazione e invio verso Google Sheets.
+    */
+    const form = document.getElementById("ecosystem-interest-form");
+    const feedback = document.getElementById("submit-feedback");
+    const privacyLink = document.getElementById("privacy-link");
+    const privacyFallback = document.getElementById("privacy-fallback");
+    const PAGE_CONFIG = {
+      appsScriptUrl: "https://script.google.com/macros/s/AKfycbxPnGjhNYdSS54OmR8CXjW6tt_HPGbv4X2ul6gNvVSdIV4cBwhxfUjtEzyp7rEicd3Sng/exec",
+      privacyUrl: "privacy/",
+      privacyUrlEn: "privacy/"
+    };
+    const submitButton = form.querySelector('button[type="submit"]');
+    const submitLabel = document.getElementById("submit-label");
+    const LANGUAGE_CONTENT = {
+      it: {
+        title: "Scopri l’Ecosistema FGA",
+        subtitle: "Strutture diverse, atmosfere diverse, un unico stile di accoglienza.",
+        heroText: "Che tu stia cercando un soggiorno in centro città, una soluzione vista mare, un rifugio in collina, una base per la montagna o una villa per occasioni speciali, l’Ecosistema FGA riunisce strutture diverse tra loro, accomunate dalla stessa cura per il comfort, la qualità dell’esperienza e il piacere di sentirsi accolti.",
+        heroNote: "L’ecosistema è in evoluzione continua: nuove strutture possono aggiungersi nel tempo, mantenendo lo stesso approccio all’ospitalità firmato FGA.",
+        heroPrimary: "Esplora le strutture",
+        heroSecondary: "Ricevi future offerte",
+        structuresEyebrow: "Le strutture",
+        structuresTitle: "Le strutture dell’Ecosistema FGA",
+        structuresIntro: "Ogni struttura interpreta il soggiorno in modo diverso. Esplora le soluzioni oggi disponibili e scopri quella più adatta al tuo prossimo viaggio.",
+        structuresNote: "La selezione viene aggiornata nel tempo: questa pagina nasce per raccogliere in un unico spazio le strutture attive e quelle che entreranno progressivamente nell’Ecosistema FGA.",
+        leadEyebrow: "Contatto facoltativo",
+        leadTitle: "Ricevi proposte e offerte per i tuoi prossimi soggiorni",
+        leadIntro: "Se ti fa piacere, puoi lasciarci i tuoi contatti per ricevere in futuro aggiornamenti, proposte e offerte dedicate legate alle strutture dell’Ecosistema FGA.",
+        leadBullet1: "La navigazione della pagina resta libera anche senza compilare il form.",
+        leadBullet2: "Le preferenze di soggiorno ci aiutano a proporti soluzioni più in linea con ciò che cerchi.",
+        leadBullet3: "I consensi restano separati, chiari e sempre facoltativi.",
+        labelName: "Nome",
+        labelEmail: "Email",
+        labelWhatsapp: "Numero WhatsApp (facoltativo)",
+        labelPreferences: "Preferenze di soggiorno",
+        prefCentro: "Centro città",
+        prefMare: "Mare",
+        prefCollina: "Collina",
+        prefMontagna: "Montagna",
+        prefVille: "Ville e soggiorni speciali",
+        consentLabel: "Consensi marketing",
+        consentNote: "Per inviare il form è necessario autorizzare almeno un canale di contatto.",
+        consentEmail: "Acconsento a ricevere comunicazioni promozionali e proposte future via email relative alle strutture FGA.",
+        consentWhatsapp: "Acconsento a ricevere comunicazioni promozionali e proposte future via WhatsApp relative alle strutture FGA.",
+        formNote: "I dati inviati tramite questo form verranno raccolti nel sistema contatti FGA in modo semplice e riservato.",
+        submitLabel: "Invia",
+        privacyLinkText: "[Link informativa privacy]",
+        privacyFallbackText: "[Inserire link informativa privacy prima della pubblicazione]",
+        finalEyebrow: "Ecosistema FGA",
+        finalTitle: "Un ecosistema, tanti modi di viaggiare",
+        finalTravelTitle: "Per chi viaggia",
+        finalTravelText: "L’Ecosistema FGA nasce per proporre soggiorni diversi tra loro, ma sempre guidati dalla stessa attenzione all’esperienza dell’ospite. Salva questa pagina e torna a scoprirci quando vorrai scegliere la tua prossima destinazione.",
+        finalTravelCta: "Torna alle strutture",
+        finalOwnerTitle: "Per proprietari e gestori",
+        finalOwnerText: "Se vuoi valorizzare un appartamento, una casa vacanza o una villa con un approccio attento alla qualità dell’esperienza e alla cura della presentazione, possiamo fare una prima valutazione insieme in modo semplice e diretto.",
+        finalOwnerCta: "Scrivici",
+        descModena: "Soggiorno nel cuore del centro storico, ideale per vivere Modena a piedi tra piazze, ristoranti, cultura e una posizione davvero strategica.",
+        descBologna: "Una base accogliente per vivere Bologna con ritmo autentico, tra portici, indirizzi locali e la comodità di muoversi facilmente in città.",
+        descSanremo: "Un soggiorno pensato per godersi Sanremo tra mare, passeggiate, vita cittadina e un’atmosfera rilassata da Riviera ligure.",
+        descPavullo: "Un rifugio nel verde per rallentare il ritmo, respirare natura e vivere un soggiorno fatto di quiete, paesaggio e autenticità.",
+        descCasinalbo: "Una soluzione dal taglio pratico e ordinato, pensata per chi cerca comodità, accessibilità e un punto d’appoggio affidabile tra lavoro e spostamenti.",
+        descFossa: "Una base accogliente per esplorare il Gran Sasso e il suo territorio, tra borghi, cammini, paesaggi aperti e un contatto più autentico con la montagna.",
+        descVilla: "Una villa pensata per soggiorni di livello superiore, momenti speciali e tempo condiviso con il giusto equilibrio tra privacy, comfort e atmosfera.",
+        tagCentroStorico: "Centro storico",
+        tagCityBreak: "City break",
+        tagSelfCheckin: "Self check-in",
+        tagCentroCitta: "Centro città",
+        tagWeekend: "Weekend",
+        tagCultura: "Cultura",
+        tagMare: "Mare",
+        tagRelax: "Relax",
+        tagRiviera: "Riviera",
+        tagCollina: "Collina",
+        tagNatura: "Natura",
+        tagSmartStay: "Smart stay",
+        tagComodita: "Comodità",
+        tagBusiness: "Business",
+        tagProssimamente: "Prossimamente",
+        tagMontagna: "Montagna",
+        tagEscursioni: "Escursioni",
+        tagBorghi: "Borghi",
+        tagVilla: "Villa",
+        tagGruppi: "Gruppi",
+        statusBookingSoon: "Booking a breve",
+        statusAirbnbSoon: "Airbnb prossimamente",
+        statusBookingComingSoon: "Booking prossimamente",
+        validationPreference: "Seleziona almeno una preferenza di soggiorno per continuare.",
+        validationConsent: "Per predisporre il futuro contatto è necessario selezionare almeno un consenso marketing.",
+        validationWhatsapp: "Se desideri ricevere comunicazioni via WhatsApp, inserisci anche il numero di telefono.",
+        validationEndpoint: "Manca ancora l'URL della Web App Google Apps Script: inseriscilo prima di usare il form.",
+        submitFeedback: "Invio in corso...",
+        submitSuccess: "Richiesta inviata correttamente. Ti ringraziamo, terremo in considerazione le preferenze indicate per future proposte FGA.",
+        submitError: "Non siamo riusciti a inviare il form in questo momento. Riprova tra poco oppure contattaci direttamente."
+      },
+      en: {
+        title: "Discover the FGA Ecosystem",
+        subtitle: "Different stays, different atmospheres, one shared style of hospitality.",
+        heroText: "Whether you are looking for a city-center stay, a sea-view solution, a retreat in the hills, a base for the mountains or a villa for special occasions, the FGA Ecosystem brings together distinct properties united by the same care for comfort, quality and a welcoming experience.",
+        heroNote: "The ecosystem is constantly evolving: new properties may join over time while keeping the same hospitality approach signed by FGA.",
+        heroPrimary: "Explore the properties",
+        heroSecondary: "Receive future offers",
+        structuresEyebrow: "The properties",
+        structuresTitle: "The properties in the FGA Ecosystem",
+        structuresIntro: "Each property offers a different way to experience a stay. Explore the options currently available and discover the one that best fits your next trip.",
+        structuresNote: "The selection evolves over time: this page is designed to gather current properties and those that will gradually join the FGA Ecosystem in one place.",
+        leadEyebrow: "Optional contact",
+        leadTitle: "Receive proposals and offers for your future stays",
+        leadIntro: "If you wish, you can leave your contact details to receive future updates, proposals and dedicated offers related to the properties in the FGA Ecosystem.",
+        leadBullet1: "You can browse the page freely even without filling in the form.",
+        leadBullet2: "Your stay preferences help us suggest options that better match what you are looking for.",
+        leadBullet3: "Consents remain separate, clear and always optional.",
+        labelName: "Name",
+        labelEmail: "Email",
+        labelWhatsapp: "WhatsApp number (optional)",
+        labelPreferences: "Stay preferences",
+        prefCentro: "City center",
+        prefMare: "Sea",
+        prefCollina: "Hills",
+        prefMontagna: "Mountains",
+        prefVille: "Villas and special stays",
+        consentLabel: "Marketing consents",
+        consentNote: "To submit the form, you need to authorize at least one contact channel.",
+        consentEmail: "I agree to receive promotional communications and future proposals by email related to FGA properties.",
+        consentWhatsapp: "I agree to receive promotional communications and future proposals by WhatsApp related to FGA properties.",
+        formNote: "Data submitted through this form will be collected in the FGA contact system in a simple and confidential way.",
+        submitLabel: "Send",
+        privacyLinkText: "[Privacy policy link]",
+        privacyFallbackText: "[Insert privacy policy link before publishing]",
+        finalEyebrow: "FGA Ecosystem",
+        finalTitle: "One ecosystem, many ways to travel",
+        finalTravelTitle: "For travelers",
+        finalTravelText: "The FGA Ecosystem is designed to offer different kinds of stays, always guided by the same attention to the guest experience. Save this page and come back when you want to choose your next destination.",
+        finalTravelCta: "Back to properties",
+        finalOwnerTitle: "For owners and managers",
+        finalOwnerText: "If you would like to enhance an apartment, holiday home or villa through an approach focused on guest experience and presentation quality, we can start with a simple and direct first conversation.",
+        finalOwnerCta: "Message us",
+        descModena: "A stay in the heart of the historic center, ideal for experiencing Modena on foot among squares, restaurants, culture and a truly strategic location.",
+        descBologna: "A welcoming base to experience Bologna at an authentic pace, among porticoes, local addresses and the ease of moving around the city.",
+        descSanremo: "A stay designed to enjoy Sanremo through the sea, promenades, city life and the relaxed atmosphere of the Ligurian Riviera.",
+        descPavullo: "A green retreat where you can slow down, breathe in nature and enjoy a stay shaped by quiet, landscape and authenticity.",
+        descCasinalbo: "A practical and orderly solution designed for those seeking convenience, accessibility and a reliable base between work and travel.",
+        descFossa: "A welcoming base for exploring Gran Sasso and its surroundings, among villages, walking routes, open landscapes and a more authentic connection with the mountains.",
+        descVilla: "A villa designed for higher-end stays, special occasions and shared time, with the right balance of privacy, comfort and atmosphere.",
+        tagCentroStorico: "Historic center",
+        tagCityBreak: "City break",
+        tagSelfCheckin: "Self check-in",
+        tagCentroCitta: "City center",
+        tagWeekend: "Weekend",
+        tagCultura: "Culture",
+        tagMare: "Sea",
+        tagRelax: "Relax",
+        tagRiviera: "Riviera",
+        tagCollina: "Hills",
+        tagNatura: "Nature",
+        tagSmartStay: "Smart stay",
+        tagComodita: "Convenience",
+        tagBusiness: "Business",
+        tagProssimamente: "Coming soon",
+        tagMontagna: "Mountains",
+        tagEscursioni: "Hiking",
+        tagBorghi: "Villages",
+        tagVilla: "Villa",
+        tagGruppi: "Groups",
+        statusBookingSoon: "Booking coming soon",
+        statusAirbnbSoon: "Airbnb coming soon",
+        statusBookingComingSoon: "Booking coming soon",
+        validationPreference: "Select at least one stay preference to continue.",
+        validationConsent: "To prepare a future contact, please select at least one marketing consent.",
+        validationWhatsapp: "If you would like to receive WhatsApp communications, please also enter your phone number.",
+        validationEndpoint: "The Google Apps Script Web App URL is still missing: add it before using the form.",
+        submitFeedback: "Sending...",
+        submitSuccess: "Request sent successfully. Thank you, we will keep your preferences in mind for future FGA proposals.",
+        submitError: "We could not send the form right now. Please try again shortly or contact us directly."
+      }
+    };
+    let currentLanguage = "it";
+
+    function setPrivacyLink(lang) {
+      const url = lang === "en" ? PAGE_CONFIG.privacyUrlEn || PAGE_CONFIG.privacyUrl : PAGE_CONFIG.privacyUrl;
+      if (url) {
+        privacyLink.href = url;
+        privacyLink.classList.remove("hidden");
+        privacyFallback.classList.add("hidden");
+      } else {
+        privacyLink.removeAttribute("href");
+        privacyLink.classList.add("hidden");
+        privacyFallback.classList.remove("hidden");
+      }
+    }
+
+    function showFeedback(type, message) {
+      feedback.textContent = message;
+      feedback.className = "submit-feedback visible";
+      if (type === "success") {
+        feedback.classList.add("is-success");
+      } else if (type === "error") {
+        feedback.classList.add("is-error");
+      }
+    }
+
+    function setSubmittingState(isSubmitting) {
+      submitButton.disabled = isSubmitting;
+      submitButton.setAttribute("aria-busy", String(isSubmitting));
+      submitLabel.textContent = isSubmitting
+        ? LANGUAGE_CONTENT[currentLanguage].submitFeedback
+        : LANGUAGE_CONTENT[currentLanguage].submitLabel;
+    }
+
+    function setLanguage(lang) {
+      const t = LANGUAGE_CONTENT[lang] || LANGUAGE_CONTENT.it;
+      currentLanguage = lang;
+      document.documentElement.lang = lang;
+      document.title = t.title;
+      document.getElementById("hero-title").textContent = t.title;
+      document.getElementById("hero-subtitle").textContent = t.subtitle;
+      document.getElementById("hero-text").textContent = t.heroText;
+      document.getElementById("hero-note").textContent = t.heroNote;
+      document.getElementById("hero-cta-primary").textContent = t.heroPrimary;
+      document.getElementById("hero-cta-secondary").textContent = t.heroSecondary;
+      document.getElementById("structures-eyebrow").textContent = t.structuresEyebrow;
+      document.getElementById("structures-title").textContent = t.structuresTitle;
+      document.getElementById("structures-intro").textContent = t.structuresIntro;
+      document.getElementById("structures-note").textContent = t.structuresNote;
+      document.getElementById("lead-eyebrow").textContent = t.leadEyebrow;
+      document.getElementById("lead-title").textContent = t.leadTitle;
+      document.getElementById("lead-intro").textContent = t.leadIntro;
+      document.getElementById("lead-bullet-1").textContent = t.leadBullet1;
+      document.getElementById("lead-bullet-2").textContent = t.leadBullet2;
+      document.getElementById("lead-bullet-3").textContent = t.leadBullet3;
+      document.getElementById("label-name").textContent = t.labelName;
+      document.getElementById("label-email").textContent = t.labelEmail;
+      document.getElementById("label-whatsapp").textContent = t.labelWhatsapp;
+      document.getElementById("label-preferences").textContent = t.labelPreferences;
+      document.getElementById("pref-label-centro-citta").textContent = t.prefCentro;
+      document.getElementById("pref-label-mare").textContent = t.prefMare;
+      document.getElementById("pref-label-collina").textContent = t.prefCollina;
+      document.getElementById("pref-label-montagna").textContent = t.prefMontagna;
+      document.getElementById("pref-label-ville").textContent = t.prefVille;
+      document.getElementById("consent-label").textContent = t.consentLabel;
+      document.getElementById("consent-note").textContent = t.consentNote;
+      document.getElementById("consent-email-text").textContent = t.consentEmail;
+      document.getElementById("consent-whatsapp-text").textContent = t.consentWhatsapp;
+      document.getElementById("form-note").textContent = t.formNote;
+      document.getElementById("submit-label").textContent = t.submitLabel;
+      document.getElementById("privacy-link").textContent = t.privacyLinkText;
+      document.getElementById("privacy-fallback").textContent = t.privacyFallbackText;
+      document.getElementById("final-eyebrow").textContent = t.finalEyebrow;
+      document.getElementById("final-title").textContent = t.finalTitle;
+      document.getElementById("final-travel-title").textContent = t.finalTravelTitle;
+      document.getElementById("final-travel-text").textContent = t.finalTravelText;
+      document.getElementById("final-travel-cta").textContent = t.finalTravelCta;
+      document.getElementById("final-owner-title").textContent = t.finalOwnerTitle;
+      document.getElementById("final-owner-text").textContent = t.finalOwnerText;
+      document.getElementById("final-owner-cta").textContent = t.finalOwnerCta;
+      document.getElementById("desc-modena").textContent = t.descModena;
+      document.getElementById("desc-bologna").textContent = t.descBologna;
+      document.getElementById("desc-sanremo").textContent = t.descSanremo;
+      document.getElementById("desc-pavullo").textContent = t.descPavullo;
+      document.getElementById("desc-casinalbo").textContent = t.descCasinalbo;
+      document.getElementById("desc-fossa").textContent = t.descFossa;
+      document.getElementById("desc-villa").textContent = t.descVilla;
+      document.getElementById("tag-modena-1").textContent = t.tagCentroStorico;
+      document.getElementById("tag-modena-2").textContent = t.tagCityBreak;
+      document.getElementById("tag-modena-3").textContent = t.tagSelfCheckin;
+      document.getElementById("tag-bologna-1").textContent = t.tagCentroCitta;
+      document.getElementById("tag-bologna-2").textContent = t.tagWeekend;
+      document.getElementById("tag-bologna-3").textContent = t.tagCultura;
+      document.getElementById("tag-sanremo-1").textContent = t.tagMare;
+      document.getElementById("tag-sanremo-2").textContent = t.tagRelax;
+      document.getElementById("tag-sanremo-3").textContent = t.tagRiviera;
+      document.getElementById("tag-pavullo-1").textContent = t.tagCollina;
+      document.getElementById("tag-pavullo-2").textContent = t.tagNatura;
+      document.getElementById("tag-pavullo-3").textContent = t.tagRelax;
+      document.getElementById("tag-casinalbo-1").textContent = t.tagSmartStay;
+      document.getElementById("tag-casinalbo-2").textContent = t.tagComodita;
+      document.getElementById("tag-casinalbo-3").textContent = t.tagBusiness;
+      document.getElementById("tag-casinalbo-4").textContent = t.tagProssimamente;
+      document.getElementById("tag-fossa-1").textContent = t.tagMontagna;
+      document.getElementById("tag-fossa-2").textContent = t.tagEscursioni;
+      document.getElementById("tag-fossa-3").textContent = t.tagBorghi;
+      document.getElementById("tag-villa-1").textContent = t.tagVilla;
+      document.getElementById("tag-villa-2").textContent = t.tagGruppi;
+      document.getElementById("tag-villa-3").textContent = t.tagRelax;
+      document.getElementById("status-bologna-booking").textContent = t.statusBookingSoon;
+      document.getElementById("status-casinalbo-airbnb").textContent = t.statusAirbnbSoon;
+      document.getElementById("status-casinalbo-booking").textContent = t.statusBookingComingSoon;
+      document.getElementById("status-villa-booking").textContent = t.statusBookingSoon;
+      setPrivacyLink(lang);
+      document.querySelectorAll(".lang-btn").forEach(btn => {
+        const isActive = btn.dataset.lang === lang;
+        btn.classList.toggle("active", isActive);
+        btn.setAttribute("aria-pressed", String(isActive));
+      });
+    }
+
+    document.querySelectorAll(".lang-btn").forEach(btn => {
+      btn.addEventListener("click", () => setLanguage(btn.dataset.lang));
+    });
+
+    setLanguage("it");
+
+    form.addEventListener("submit", event => {
+      event.preventDefault();
+
+      const emailConsent = document.getElementById("consent-email").checked;
+      const whatsappConsent = document.getElementById("consent-whatsapp").checked;
+      const whatsappValue = document.getElementById("lead-whatsapp").value.trim();
+      const stayPreferences = Array.from(document.querySelectorAll('input[name="preference[]"]'));
+      const hasStayPreference = stayPreferences.some(input => input.checked);
+
+      if (!hasStayPreference) {
+        showFeedback("error", LANGUAGE_CONTENT[currentLanguage].validationPreference);
+        return;
+      }
+
+      if (!emailConsent && !whatsappConsent) {
+        showFeedback("error", LANGUAGE_CONTENT[currentLanguage].validationConsent);
+        return;
+      }
+
+      if (whatsappConsent && whatsappValue === "") {
+        showFeedback("error", LANGUAGE_CONTENT[currentLanguage].validationWhatsapp);
+        return;
+      }
+
+      if (!form.reportValidity()) {
+        feedback.classList.remove("visible");
+        return;
+      }
+
+      if (!PAGE_CONFIG.appsScriptUrl || PAGE_CONFIG.appsScriptUrl === "REPLACE_WITH_GOOGLE_APPS_SCRIPT_WEB_APP_URL") {
+        showFeedback("error", LANGUAGE_CONTENT[currentLanguage].validationEndpoint);
+        return;
+      }
+
+      const payload = {
+        name: document.getElementById("lead-name").value.trim(),
+        email: document.getElementById("lead-email").value.trim(),
+        whatsapp: whatsappValue,
+        stay_preferences: stayPreferences.filter(input => input.checked).map(input => input.value),
+        consent_email: emailConsent,
+        consent_whatsapp: whatsappConsent,
+        source_page: "ecosistema-fga",
+        brand: "FGA House Solutions",
+        form_type: "lead_marketing",
+        privacy_version: "v1",
+        submitted_from_url: window.location.href,
+        submitted_at: new Date().toISOString()
+      };
+
+      setSubmittingState(true);
+      showFeedback("", LANGUAGE_CONTENT[currentLanguage].submitFeedback);
+
+      fetch(PAGE_CONFIG.appsScriptUrl, {
+        method: "POST",
+        mode: "no-cors",
+        headers: {
+          "Content-Type": "text/plain;charset=utf-8"
+        },
+        body: JSON.stringify(payload)
+      })
+        .then(() => {
+          form.reset();
+          showFeedback("success", LANGUAGE_CONTENT[currentLanguage].submitSuccess);
+        })
+        .catch(() => {
+          showFeedback("error", LANGUAGE_CONTENT[currentLanguage].submitError);
+        })
+        .finally(() => {
+          setSubmittingState(false);
+        });
+    });
+  </script>
+</body>
+</html>
