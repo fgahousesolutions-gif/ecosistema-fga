@@ -15,6 +15,7 @@ function updateLanguage(lang){
  if(submitting&&submitButton)submitButton.textContent=t('sending');
  const ownerNotice=document.getElementById('owner-feedback');if(ownerNotice&&!ownerNotice.hidden)ownerNotice.textContent=t('ownerRequired');
  document.querySelectorAll('[data-page-link]').forEach(a=>{const [path,hash]=a.dataset.pageLink.split('#');a.href=path+'?lang='+encodeURIComponent(currentLanguage)+(hash?'#'+hash:'')});
+ document.querySelectorAll('a[data-stays-en]').forEach(a=>{a.href=currentLanguage==='it'?a.dataset.staysIt:a.dataset.staysEn});
  document.querySelectorAll('[data-lang-url]').forEach(a=>{const u=new URL(a.href);u.searchParams.set('lang',currentLanguage);a.href=u.toString()});
  try{localStorage.setItem('fgaEcosystemLang',currentLanguage)}catch(e){}
  try{if(location.protocol!=='file:'){const u=new URL(location.href);u.searchParams.set('lang',currentLanguage);history.replaceState(null,'',u)}}catch(e){}

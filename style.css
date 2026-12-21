@@ -120,3 +120,6 @@ footer{background:#fff;border-top:1px solid var(--border);margin-top:42px}.foote
 .owner-feedback[hidden]{display:none}
 @media(max-width:820px){.owner-details{justify-self:start;max-width:100%}.owner-details[open]{justify-self:stretch}}
 @media(max-width:600px){.owner-form{padding:16px}.owner-fields{grid-template-columns:1fr;gap:13px}.owner-notes{grid-column:1}.owner-submit-row{align-items:stretch;flex-direction:column}.owner-send{width:100%}}
+
+/* Bologna: dedicated property page above the two booking links. */
+.property-card[data-property="bologna"] .ota-grid .stays-link{grid-column:1/-1;min-width:0;overflow-wrap:anywhere;}
